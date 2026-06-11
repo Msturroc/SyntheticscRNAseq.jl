@@ -5,6 +5,8 @@
    Tests equivalence (mean/variance agreement) and measures walltime.
    ================================================================ =#
 
+include(joinpath(@__DIR__, "setup.jl"))
+
 using SyntheticscRNAseq
 using Statistics
 using Random

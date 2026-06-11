@@ -1,5 +1,8 @@
 # SyntheticscRNAseq.jl
 
+[![CI](https://github.com/msturroc/SyntheticscRNAseq.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/msturroc/SyntheticscRNAseq.jl/actions/workflows/CI.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A pure Julia, GPU-accelerated simulator for generating synthetic scRNA-seq data from stochastic gene regulatory network models.
 
 SyntheticscRNAseq.jl provides seven CPU and two GPU simulation algorithms for the two-stage model of gene expression (transcription and translation) with Hill-function regulation, telegraph promoter switching, cell population dynamics and a scRNA-seq capture/dropout model. All algorithms are validated against exact analytical results from stochastic gene expression theory.
@@ -226,6 +229,21 @@ Y_pop = simulate(net, BinomialTauLeap(0.1), kin;
 using Pkg
 Pkg.test("SyntheticscRNAseq")
 ```
+
+## Reproducing the figures and experiments
+
+The core package is intentionally lightweight. The figure-generation and validation scripts in `scripts/` and `experiments/` need heavier plotting/analysis packages (CairoMakie, UMAP), which live in a separate environment under `experiments/Project.toml`. Each script bootstraps that environment automatically via `experiments/setup.jl` (it activates the env and dev-installs the local package), so you can just run, for example:
+
+```bash
+julia scripts/generate_figures.jl
+julia experiments/validate_holimap.jl
+```
+
+The first run resolves and installs the plotting dependencies; subsequent runs reuse the cached environment.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
 
 ## References
 

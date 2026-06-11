@@ -9,11 +9,13 @@
    6. Analytical validation
 
    Usage:
-     julia --project=. scripts/generate_figures.jl
+     julia scripts/generate_figures.jl
    ================================================================ =#
 
-using Pkg
-Pkg.activate(dirname(@__DIR__))
+# Activate the experiments environment (CairoMakie, UMAP, ...) and dev-install
+# the parent package. The heavy plotting deps live there, not in the core
+# package — see experiments/setup.jl.
+include(joinpath(@__DIR__, "..", "experiments", "setup.jl"))
 
 println("Loading packages..."); flush(stdout)
 using SyntheticscRNAseq

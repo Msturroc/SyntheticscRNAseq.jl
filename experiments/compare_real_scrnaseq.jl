@@ -18,8 +18,7 @@
      julia --project=. experiments/compare_real_scrnaseq.jl
    ================================================================ =#
 
-using Pkg
-Pkg.activate(dirname(@__DIR__))
+include(joinpath(@__DIR__, "setup.jl"))
 
 using SyntheticscRNAseq
 using Random

@@ -9,6 +9,8 @@
    KS/moment comparison table.
    ================================================================ =#
 
+include(joinpath(@__DIR__, "setup.jl"))
+
 using SyntheticscRNAseq
 using Random
 using Statistics

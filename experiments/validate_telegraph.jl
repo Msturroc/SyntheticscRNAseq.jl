@@ -22,8 +22,7 @@
      julia --project=. experiments/validate_telegraph.jl
    ================================================================ =#
 
-using Pkg
-Pkg.activate(dirname(@__DIR__))
+include(joinpath(@__DIR__, "setup.jl"))
 
 using SyntheticscRNAseq
 using Random

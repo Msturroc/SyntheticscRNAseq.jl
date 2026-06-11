@@ -1,0 +1,33 @@
+# Environment for the figure-generation and validation scripts.
+#
+# These scripts pull in heavy plotting / analysis dependencies (CairoMakie,
+# UMAP) that the core SyntheticscRNAseq package does not need. Keeping them
+# here means `Pkg.add("SyntheticscRNAseq")` stays lightweight.
+#
+# The scripts call `include(".../experiments/setup.jl")`, which activates this
+# environment and dev-installs the parent package automatically. You can also
+# run them manually with, e.g.:
+#
+#     julia --project=experiments scripts/generate_figures.jl
+#
+# SyntheticscRNAseq is intentionally NOT listed below — setup.jl dev-installs
+# it from the repository root so this environment always tracks local changes.
+
+[deps]
+CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
+CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
+DelimitedFiles = "8bb1440f-4735-579b-a4ab-409b98df4dab"
+Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
+Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
+UMAP = "c4f8c510-2410-5be4-91d7-4fbaeb39457e"
+
+[compat]
+CUDA = "5"
+CairoMakie = "0.15"
+Distributions = "0.25"
+UMAP = "0.2"
+julia = "1.10"
