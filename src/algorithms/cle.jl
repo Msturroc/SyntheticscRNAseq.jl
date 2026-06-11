@@ -38,6 +38,7 @@ function simulate(net::GeneNetwork, alg::CLE, kin::KineticParams;
                   rng::AbstractRNG=Random.default_rng(),
                   population::Union{Nothing, PopulationConfig}=nothing)
 
+    _check_readout(readout)
     if population !== nothing
         return _simulate_cle_population(net, alg, kin, population;
                                         T=T, readout=readout, rng=rng)

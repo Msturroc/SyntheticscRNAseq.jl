@@ -27,6 +27,7 @@ function simulate(net::GeneNetwork, alg::BinomialTauLeapFast, kin::KineticParams
                   rng::AbstractRNG=Random.default_rng(),
                   population::Union{Nothing, PopulationConfig}=nothing)
 
+    _check_readout(readout)
     if population !== nothing
         error("BinomialTauLeapFast with population not yet implemented.")
     end

@@ -43,6 +43,7 @@ function simulate(net::GeneNetwork, ::SSA, kin::KineticParams;
                   population::Union{Nothing, PopulationConfig}=nothing,
                   regulation_mode::Symbol=:transcription)
 
+    _check_readout(readout)
     if population !== nothing
         error("SSA with population dynamics not yet implemented. Use BinomialTauLeap or CLE.")
     end

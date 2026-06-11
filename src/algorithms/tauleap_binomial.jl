@@ -37,6 +37,7 @@ function simulate(net::GeneNetwork, alg::BinomialTauLeap, kin::KineticParams;
                   population::Union{Nothing, PopulationConfig}=nothing,
                   regulation_mode::Symbol=:transcription)
 
+    _check_readout(readout)
     if population !== nothing
         return _simulate_population(net, alg, kin, population;
                                     T=T, readout=readout, rng=rng)

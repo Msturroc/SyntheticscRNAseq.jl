@@ -12,6 +12,7 @@
 using StaticArrays
 using Polyester: @batch
 using VectorizedRNG: local_rng
+using VectorizedRNG: seed! as vrng_seed!
 
 """
     CLEFast(dt)
@@ -30,12 +31,13 @@ function simulate(net::GeneNetwork, alg::CLEFast, kin::KineticParams;
                   rng::AbstractRNG=Random.default_rng(),
                   population::Union{Nothing, PopulationConfig}=nothing)
 
+    _check_readout(readout)
     if population !== nothing
         error("CLEFast with population not yet implemented. Use CLE with population=... instead.")
     end
 
     return _simulate_cle_fast(Val(net.G), net, alg, kin;
-                              cell_num=cell_num, T=T, readout=readout)
+                              cell_num=cell_num, T=T, readout=readout, rng=rng)
 end
 
 """
@@ -49,7 +51,8 @@ function _simulate_cle_fast(::Val{G}, net::GeneNetwork, alg::CLEFast,
                             kin::KineticParams;
                             cell_num::Int=1000,
                             T::Float64=50.0,
-                            readout::Symbol=:protein) where G
+                            readout::Symbol=:protein,
+                            rng::AbstractRNG=Random.default_rng()) where G
 
     # StaticArrays: compile-time G×G matmuls
     A_pos_cpu, A_neg_cpu = precompute_hill_matrices(net)
@@ -83,6 +86,10 @@ function _simulate_cle_fast(::Val{G}, net::GeneNetwork, alg::CLEFast,
     noise_p = Matrix{Float64}(undef, G, cell_num)
 
     vrng = local_rng()
+    # Seed VectorizedRNG's task-local state from the caller's rng so results
+    # are reproducible for a given rng. (seed! mutates global VectorizedRNG
+    # state, which is acceptable for a single simulate call.)
+    vrng_seed!(rand(rng, UInt32))
 
     for step in 1:n_steps
         # VectorizedRNG: SIMD Box-Muller (2-4x over scalar ziggurat)

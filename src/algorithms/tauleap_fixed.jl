@@ -30,6 +30,7 @@ function simulate(net::GeneNetwork, alg::PoissonTauLeap, kin::KineticParams;
                   rng::AbstractRNG=Random.default_rng(),
                   population::Union{Nothing, PopulationConfig}=nothing)
 
+    _check_readout(readout)
     if population !== nothing
         error("PoissonTauLeap with population not implemented. Use BinomialTauLeap.")
     end

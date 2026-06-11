@@ -261,3 +261,17 @@ end
 Total number of molecular species: G mRNAs + G proteins = 2G.
 """
 n_species(net::GeneNetwork) = 2 * net.G
+
+"""
+    _check_readout(readout)
+
+Validate the `readout` keyword shared by every `simulate` method. Throws an
+`ArgumentError` for anything other than `:mrna`, `:protein`, or `:both`.
+Guards against silently mis-sized output (and, with `@inbounds`, out-of-bounds
+writes) when an unrecognised symbol is passed.
+"""
+@inline function _check_readout(readout::Symbol)
+    readout === :mrna || readout === :protein || readout === :both ||
+        throw(ArgumentError("readout must be :mrna, :protein, or :both; got :$readout"))
+    return readout
+end

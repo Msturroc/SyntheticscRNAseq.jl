@@ -32,6 +32,7 @@ function simulate(net::GeneNetwork, alg::MidpointTauLeap, kin::KineticParams;
                   rng::AbstractRNG=Random.default_rng(),
                   population::Union{Nothing, PopulationConfig}=nothing)
 
+    _check_readout(readout)
     if population !== nothing
         error("MidpointTauLeap with population not implemented. Use BinomialTauLeap.")
     end
